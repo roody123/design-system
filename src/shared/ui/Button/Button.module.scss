@@ -1,0 +1,110 @@
+$blue-color: #222f52;
+$blue-color-light: #025ab8;
+$white-color: #FFFFFF;
+$pink-color: #e08478;
+$disabled-bg: #dcdcdc;
+$disabled-text: #7a7a7a;
+
+@mixin line-effect($color) {
+    .underLine {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 100%;
+        transform: translateX(-100%);
+        background-color: $color;
+        transition: all 0.3s ease-out;
+    }
+
+    &:hover:not(.disabled) {
+        .underLine {
+            transform: translateX(0);
+        }
+    }
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button {
+    @include flex-center;
+    height: 50px;
+    width: 100%;
+    font-size: 18px;
+    position: relative;
+    border-radius: var(--border-radius);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    background: none;
+
+    &.primary {
+        background-color: $blue-color;
+        color: $white-color;
+        overflow: hidden;
+        @include line-effect($pink-color);
+    }
+
+    &.secondary {
+        background-color: $pink-color;
+        color: $white-color;
+    }
+
+    &.outline {
+        background-color: transparent;
+        color: $blue-color;
+        border: 2px solid $blue-color;
+        overflow: hidden;
+        @include line-effect($blue-color);
+    }
+
+    &.transparent {
+        background-color: transparent;
+        color: $blue-color;
+        padding: 0;
+        @include flex-center;
+    }
+
+    &.circle {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        padding: 0;
+        @include flex-center;
+    }
+
+    &.cta {
+        background: linear-gradient(90deg, $blue-color 25%, $blue-color-light 50%, $blue-color 75%);
+        background-size: 200% 100%;
+        animation: shimmer 5s infinite;
+        
+        .underLine { display: none; }
+    }
+
+    .loader {
+        width: 42px;
+        position: absolute;
+        top: 40%;
+        left: 48%;
+        transform: translate(-50%, -50%);
+    }
+
+    &.disabled {
+        background-color: $disabled-bg;
+        color: $disabled-text;
+        cursor: not-allowed;
+        pointer-events: none;
+
+        .underLine { display: none; }
+        &:hover { background-color: $disabled-bg; }
+    }
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
